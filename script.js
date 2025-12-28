@@ -1,118 +1,72 @@
-// ===== PORTFOLIO JAVASCRIPT =====
+// Dark/Light toggle
+const toggleBtn = document.getElementById('toggle-theme');
+toggleBtn.addEventListener('click', () => {
+  document.body.classList.toggle('light-mode');
+  if(document.body.classList.contains('light-mode')){
+    document.body.style.background = '#f1f5f9';
+    document.body.style.color = '#0f172a';
+  } else {
+    document.body.style.background = '#0f172a';
+    document.body.style.color = '#e5e7eb';
+  }
+});
 
-// Page load console message
-console.log("Portfolio website loaded successfully 🚀");
+// Hamburger menu toggle
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
 
+hamburger.addEventListener('click', () => {
+  navLinks.classList.toggle('show');
+});
 
-const resumeBtn = document.querySelector(".btn");
-
-if (resumeBtn) {
-    resumeBtn.addEventListener("click", function () {
-        alert("Resume downloading... 📄");
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+  anchor.addEventListener('click', function(e){
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({
+      behavior:'smooth'
     });
-}
-
-// Smooth scroll only navbar links 
-document.querySelectorAll("#navbar a").forEach(link => {
-    link.addEventListener("click", function (e) {
-        const target = this.getAttribute("href");
-
-        // # irundha only scroll pannum
-        if (target.startsWith("#")) {
-            e.preventDefault();
-            document.querySelector(target).scrollIntoView({
-                behavior: "smooth"
-            });
-        }
-    });
+    if(navLinks.classList.contains('show')) navLinks.classList.remove('show');
+  });
 });
 
-// ===== DARK MODE FUNCTION =====
-
-const darkBtn = document.getElementById("darkModeBtn");
-
-// Button click 
-darkBtn.addEventListener("click", function () {
-
-    // body dark-mode class add/remove
-    document.body.classList.toggle("dark-mode");
-
-    // Button text change
-    if (document.body.classList.contains("dark-mode")) {
-        darkBtn.textContent = "☀️ Light Mode";
-    } else {
-        darkBtn.textContent = "🌙 Dark Mode";
-    }
+// ----------------------
+// ScrollReveal Animations
+// ----------------------
+ScrollReveal().reveal('header', { origin: 'top', distance: '50px', duration: 1000, delay: 200 });
+ScrollReveal().reveal('.about', { origin: 'left', distance: '50px', duration: 1000, delay: 200 });
+ScrollReveal().reveal('.skills', { origin: 'bottom', distance: '50px', duration: 1000, delay: 200, interval: 200 });
+ScrollReveal().reveal('.projects .project', { origin: 'bottom', distance: '50px', duration: 1000, delay: 200, interval: 200 });
+ScrollReveal().reveal('.contact', { origin: 'right', distance: '50px', duration: 1000, delay: 200 });
+ScrollReveal().reveal('footer', { origin: 'bottom', distance: '20px', duration: 800, delay: 100 });
+// ----------------------
+// tsParticles Animation
+// ----------------------
+tsParticles.load("particles-js", {
+  particles: {
+    number: { value: 60 },
+    color: { value: "#38bdf8" },
+    shape: { type: "circle" },
+    opacity: { value: 0.5 },
+    size: { value: { min: 1, max: 4 } },
+    move: { enable: true, speed: 1, direction: "none", outMode: "out" }
+  },
+  interactivity: {
+    events: { onhover: { enable: true, mode: "repulse" } }
+  },
+  detectRetina: true
+});
+// Back to Top Button
+const backToTop = document.getElementById('back-to-top');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 300) {
+    backToTop.style.display = 'block';
+  } else {
+    backToTop.style.display = 'none';
+  }
 });
 
-// ===== PROJECT FILTER =====
-const filterButtons = document.querySelectorAll(".filter-btn");
-const projects = document.querySelectorAll(".project-card");
-
-filterButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-        const category = btn.getAttribute("data-category");
-
-        projects.forEach(project => {
-            if (category === "all" || project.getAttribute("data-category") === category) {
-                project.style.display = "block";
-            } else {
-                project.style.display = "none";
-            }
-        });
-    });
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 });
-// ===== FADE-IN SCROLL ANIMATION =====
-const faders = document.querySelectorAll(".fade-in");
 
-const appearOptions = {
-    threshold: 0.2,
-    rootMargin: "0px 0px -50px 0px"
-};
-
-const appearOnScroll = new IntersectionObserver(function(entries, observer){
-    entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("show");
-        observer.unobserve(entry.target);
-    });
-}, appearOptions);
-
-// Apply observer to all fade-in elements
-faders.forEach(fader => {
-    appearOnScroll.observe(fader);
-});
-// ===== CONTACT FORM VALIDATION =====
-const contactForm = document.getElementById("contactForm");
-const formMessage = document.getElementById("formMessage");
-
-contactForm.addEventListener("submit", function(e) {
-    e.preventDefault(); // page reload prevent
-
-    // Get form values
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const message = document.getElementById("message").value.trim();
-
-    // Simple validation
-    if(name === "" || email === "" || message === "") {
-        formMessage.style.color = "red";
-        formMessage.textContent = "Please fill all fields!";
-        return;
-    }
-
-    // Email format simple check
-    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
-    if(!email.match(emailPattern)){
-        formMessage.style.color = "red";
-        formMessage.textContent = "Please enter a valid email!";
-        return;
-    }
-
-    // Success message
-    formMessage.style.color = "green";
-    formMessage.textContent = "Message sent successfully! ✔️";
-
-    // Clear form
-    contactForm.reset();
-});
