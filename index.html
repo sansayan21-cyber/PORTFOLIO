@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Mobile friendly website -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Website title -->
+    <title>Sayan | Frontend Developer</title>
+    <!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+    <ul>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+
+    <!-- CSS file connect -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== TOP HEADER ===== -->
+    <header>
+        <h1>Hi, I'm Sayan 👋</h1>
+        <p>Frontend Developer</p>
+
+        <!-- Dark mode toggle button -->
+<button id="darkModeBtn">🌙 Dark Mode</button>
+
+    </header>
+
+    <!-- ===== ABOUT ME ===== -->
+    <section id="about">
+
+        <!-- My photo -->
+        <img src="photos/sayan.jpeg" alt="My Photo" class="profile-pic">
+
+        <h2>About Me</h2>
+
+        <p>
+            I am a passionate Frontend Developer.
+            I like creating clean and responsive websites
+            using HTML, CSS and JavaScript.
+        </p>
+
+        <p>
+             Location: kilinochchi,Sri Lanka <br>
+             
+        </p>
+ 
+
+       
+    <!-- ===== RESUME ===== -->
+    <section id="resume">
+        <h2>Resume</h2>
+
+        <a href="pdf/SANSAYAN CV.docx" download class="btn"></a>
+            Download My Resume
+        </a>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+   <section id="projects">
+    <h2>Projects</h2>
+
+    <!-- Project filter buttons -->
+    <div id="project-filters">
+        <button class="filter-btn" data-category="all">All</button>
+        <button class="filter-btn" data-category="web">Web</button>
+        <button class="filter-btn" data-category="design">Design</button>
+    </div>
+
+    <!-- Projects container -->
+    <div id="project-container">
+        <div class="project-card" data-category="web">
+            <h3>Portfolio Website</h3>
+            <p>HTML & CSS based personal portfolio</p>
+            <a href="#">Live Demo</a>
+        </div>
+
+        <div class="project-card" data-category="web">
+            <h3>Landing Page</h3>
+            <p>Responsive landing page for a product</p>
+            <a href="#">Live Demo</a>
+        </div>
+
+        <div class="project-card" data-category="design">
+            <h3>UI Design</h3>
+            <p>Figma based website UI design</p>
+            <a href="#">View</a>
+        </div>
+    </div>
+</section>
+
+
+   <!-- ===== CONTACT ===== -->
+<section id="contact" class="fade-in">
+    <h2>Connect With Me</h2>
+
+    <!-- Contact info -->
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/tharmaradnam-sansayan-8145143a0" target="_blank">View Profile</a></p>
+    <p>GitHub: <a href="https://github.com/sansayan21-cyber/sansayan-pr1.git" target="_blank">View GitHub</a></p>
+
+    <!-- ===== CONTACT FORM ===== -->
+    <form id="contactForm">
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" placeholder="Your Name"><br><br>
+
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" name="email" placeholder="Your Email"><br><br>
+
+        <label for="message">Message:</label><br>
+        <textarea id="message" name="message" placeholder="Your Message"></textarea><br><br>
+
+        <button type="submit" class="btn">Send Message</button>
+    </form>
+
+    <!-- Success / Error Message -->
+    <p id="formMessage" style="margin-top:10px;"></p>
+</section>
+
+
+    <!-- JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
