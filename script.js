@@ -1,4 +1,4 @@
-// Dark/Light toggle
+// Dark/Light
 const toggleBtn = document.getElementById('toggle-theme');
 toggleBtn.addEventListener('click', () => {
   document.body.classList.toggle('light-mode');
@@ -11,7 +11,7 @@ toggleBtn.addEventListener('click', () => {
   }
 });
 
-// Hamburger menu toggle
+
 const hamburger = document.querySelector('.hamburger');
 const navLinks = document.querySelector('.nav-links');
 
@@ -30,18 +30,14 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
   });
 });
 
-// ----------------------
-// ScrollReveal Animations
-// ----------------------
+
 ScrollReveal().reveal('header', { origin: 'top', distance: '50px', duration: 1000, delay: 200 });
 ScrollReveal().reveal('.about', { origin: 'left', distance: '50px', duration: 1000, delay: 200 });
 ScrollReveal().reveal('.skills', { origin: 'bottom', distance: '50px', duration: 1000, delay: 200, interval: 200 });
 ScrollReveal().reveal('.projects .project', { origin: 'bottom', distance: '50px', duration: 1000, delay: 200, interval: 200 });
 ScrollReveal().reveal('.contact', { origin: 'right', distance: '50px', duration: 1000, delay: 200 });
 ScrollReveal().reveal('footer', { origin: 'bottom', distance: '20px', duration: 800, delay: 100 });
-// ----------------------
 // tsParticles Animation
-// ----------------------
 tsParticles.load("particles-js", {
   particles: {
     number: { value: 60 },
